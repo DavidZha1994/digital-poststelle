@@ -1,0 +1,65 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // Code 目录下的脚本
+        {
+            "name": "prepare_data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/prepare_data.py"
+        },
+        {
+            "name": "train_pl",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/train_pl.py"
+        },
+        {
+            "name": "prepare_datasets",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/prepare_datasets.py"
+        },
+        {
+            "name": "InfoExtractor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/InfoExtractor.py"
+        },
+        {
+            "name": "ParallelInfoExtractor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/ParallelInfoExtractor.py"
+        },
+
+        // Dataset 目录下的脚本
+        {
+            "name": "clean_msg",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Dataset/clean_msg.py"
+        },
+        {
+            "name": "getElement_multithread",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Dataset/getElement_multithread.py"
+        },
+        {
+            "name": "Matching",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Dataset/matching_new.py"
+        },
+        {
+            "name": "Train bert_overlap_split_bilstm",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/Code/Text Classification/bert_overlap_split_bilstm/train.py"
+        }
+        
+        
+
+    ]
+}

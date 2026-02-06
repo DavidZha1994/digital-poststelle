@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Zertifikatinstallation erforderlich - Digitale Poststelle</title>
+    <link rel="icon" type="image/png" href="assets/cropped-jg-favicon.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .step {
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #1e88e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .os-specific {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Digitale Poststelle - Zertifikatinstallation erforderlich</h1>
+    
+    <div class="step">
+        <h2>1. Root-Zertifikat herunterladen und installieren</h2>
+        <a href="http://172.16.64.140:3000/certs/rootCA.crt" 
+           class="download-btn">Root-Zertifikat herunterladen</a>
+        
+        <div class="os-specific">
+            <h3>Windows:</h3>
+            <ol>
+                <li>双击下载的证书文件</li>
+                <li>点击"安装证书"</li>
+                <li>选择"本地计算机"并点击"下一步"</li>
+                <li>选择"将所有证书放入下列存储"</li>
+                <li>点击"浏览"并选择"受信任的根证书颁发机构"</li>
+                <li>点击"下一步"然后"完成"</li>
+            </ol>
+        </div>
+
+        <div class="os-specific">
+            <h3>macOS:</h3>
+            <ol>
+                <li>双击下载的证书文件</li>
+                <li>在钥匙串访问中，双击证书</li>
+                <li>展开"信任"部分</li>
+                <li>将"使用此证书时"设置为"始终信任"</li>
+                <li>关闭窗口并输入管理员密码确认</li>
+            </ol>
+        </div>
+
+        <div class="os-specific">
+            <h3>Linux:</h3>
+            <ol>
+                <li>将证书复制到系统证书目录：</li>
+                <code>sudo cp rootCA.crt /usr/local/share/ca-certificates/</code>
+                <li>更新系统证书：</li>
+                <code>sudo update-ca-certificates</code>
+            </ol>
+        </div>
+
+        <div class="os-specific">
+            <h3>Firefox 浏览器特别说明:</h3>
+            <ol>
+                <li>打开 Firefox 设置</li>
+                <li>搜索"证书"</li>
+                <li>点击"查看证书"</li>
+                <li>选择"证书机构"标签</li>
+                <li>点击"导入"并选择下载的根证书</li>
+                <li>勾选"信任该CA标识的网站"</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>2. 完成安装</h2>
+        <p>安装证书后，请点击下面的链接：</p>
+        <a href="https://172.16.64.140:3000/taskpane.html" class="download-btn">进入应用</a>
+        <p><small>注意：您可能需要重启浏览器才能使更改生效。</small></p>
+    </div>
+</body>
+</html> 

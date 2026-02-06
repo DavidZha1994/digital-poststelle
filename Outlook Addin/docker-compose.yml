@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /Users/yu/office-addin-dev-certs:/root/.office-addin-dev-certs
+    environment:
+      - NODE_ENV=development
+    networks:
+      - app-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./certs/prod:/app/certs/prod:ro
+    environment:
+      - NODE_ENV=production
+    networks:
+      app-network:
+        ipv4_address: 172.16.64.140
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.64.0/24
+          gateway: 172.16.64.1
+    external: true

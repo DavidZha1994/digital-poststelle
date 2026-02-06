@@ -1,0 +1,16 @@
+FROM node:16
+
+WORKDIR /app
+
+RUN mkdir -p /root/.office-addin-dev-certs
+
+COPY ./office-addin-dev-certs /root/.office-addin-dev-certs/
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "prod-server"] 

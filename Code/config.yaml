@@ -1,0 +1,41 @@
+# Development environment configuration
+dev:
+  jaeger_cloud:
+    base_url: "https://your-cloud-instance.example.com/api/rest"
+    credentials:
+      username: "YOUR_USERNAME"
+      password: "YOUR_PASSWORD"
+      itwo_role_id: 0
+
+  model:
+    model_path: "checkpoints/20240522-130639/best-checkpoint.ckpt"
+    choice: 3
+    use_dummy_classifier: True
+
+  file_processing:
+    min_attachment_size: 1024
+    text_length: 600
+
+  company:
+    betrieb_nummer: "156"
+
+# Production environment configuration
+prod:
+  jaeger_cloud:
+    base_url: "https://your-cloud-instance.example.com/api/rest"
+    credentials:
+      username: "YOUR_USERNAME"
+      password: "YOUR_PASSWORD"
+      itwo_role_id: 0
+
+  model:
+    model_path: "checkpoints/20240522-130639/best-checkpoint.ckpt"
+    choice: 3
+    use_dummy_classifier: false
+
+  file_processing:
+    min_attachment_size: 1024
+    text_length: 600
+
+  company:
+    betrieb_nummer: "156"
